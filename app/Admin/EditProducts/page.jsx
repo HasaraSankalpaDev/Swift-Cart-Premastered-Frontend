@@ -26,7 +26,7 @@ const page = () => {
   const handleDelete = async (id) => {
     try {
       const response = await axios.delete(
-        `http://localhost:8000/api/delete-product/${id}`
+        `swift-cart-premastered-backend-production.up.railway.app/api/delete-product/${id}`
       );
       if ((response.data.message = "Product deleted successfully!")) {
         toast.success("Product deleted successfully!");

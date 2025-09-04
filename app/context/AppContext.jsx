@@ -12,7 +12,7 @@ const AppContextProvider = ({ children }) => {
   const fetchProducts = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:8000/api/get-products"
+        "swift-cart-premastered-backend-production.up.railway.app/api/get-products"
       );
       setProductsList(response.data);
     } catch (err) {
