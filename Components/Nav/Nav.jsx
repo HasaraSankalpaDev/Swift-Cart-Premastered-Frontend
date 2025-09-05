@@ -11,8 +11,8 @@ const Nav = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const { setSearchBarVisible, searchBarVisible } = useContext(AppContext);
-  console.log("Search Bar Visible:", searchBarVisible);
+  const context = useContext(AppContext);
+  const { setSearchBarVisible } = context || { setSearchBarVisible: () => {} };
 
   return (
     <>
@@ -57,7 +57,7 @@ const Nav = () => {
                   className="text-gray-700 text-2xl cursor-pointer hover:text-[#FF5F15] transition-all duration-300"
                 />
               </Link>
-              <Link href="/Cart">
+              <Link href="/cart">
                 <TbShoppingBag className="text-gray-700 text-2xl cursor-pointer hover:text-[#FF5F15] transition-all duration-300" />
               </Link>
               <button

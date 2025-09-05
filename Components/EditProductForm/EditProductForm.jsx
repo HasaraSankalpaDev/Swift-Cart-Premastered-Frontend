@@ -51,7 +51,7 @@ const EditProductForm = ({ product, closeModal }) => {
       });
 
       const response = await axios.put(
-        `http://localhost:8000/api/edit-product/${product._id}`,
+        `https://swift-cart-premastered-backend-production.up.railway.app/api/edit-product/${product._id}`,
         formDataToSend,
         {
           headers: {

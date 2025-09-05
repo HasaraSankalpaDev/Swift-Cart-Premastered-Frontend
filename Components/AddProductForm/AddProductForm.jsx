@@ -65,7 +65,7 @@ const AddProductForm = () => {
 
     try {
       const response = await axios.post(
-        "swift-cart-premastered-backend-production.up.railway.app/api/add-product",
+        "https://swift-cart-premastered-backend-production.up.railway.app/api/add-product",
         formData,
         {
           headers: {

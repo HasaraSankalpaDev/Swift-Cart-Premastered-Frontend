@@ -33,11 +33,10 @@ const ProductCard = ({
             {status}
           </div>
         )}
-
         {/* Product Image */}
         <div className="flex justify-center items-center h-48 sm:h-56 md:h-64">
           <img
-            src={`http://localhost:8000/uploads/${image_1}`}
+            src={`https://swift-cart-premastered-backend-production.up.railway.app/uploads/${image_1}`}
             className="h-full w-auto object-contain rounded-lg"
           />
         </div>
@@ -70,6 +69,7 @@ const ProductCard = ({
           </div>
 
           {/* Add To Cart Button */}
+
           <div className="mt-4">
             <button className="bg-[#FF5F15] hover:bg-[#e65613] cursor-pointer text-white px-4 py-2 rounded-sm w-full flex items-center justify-between transition-colors duration-300 mb-4">
               Add To Cart

@@ -1,90 +1,97 @@
 "use client";
 
-import { createContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useState,
+  useCallback,
+  useMemo,
+  useContext,
+} from "react";
 
 // Create the context
-const CartContext = createContext();
+export const CartContext = createContext(null);
 
+// CartProvider component
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
 
-  // Add To Cart
-  const addToCart = (product) => {
-    // Check if the product already exists in the cart
-    const existingProduct = cartItems.find(
-      (productItem) => productItem.id === product.id
-    );
-
-    if (existingProduct) {
-      setCartItems((prevItems) =>
-        prevItems.map((item) =>
-          item.id === product.id
+  // Add item to cart
+  const addToCart = useCallback((product) => {
+    setCartItems((prevItems) => {
+      const existing = prevItems.find((item) => item._id === product._id);
+      if (existing) {
+        return prevItems.map((item) =>
+          item._id === product._id
             ? { ...item, quantity: item.quantity + 1 }
             : item
-        )
-      );
-    } else {
-      setCartItems((prevItems) => [...prevItems, { ...product, quantity: 1 }]);
-    }
-  };
+        );
+      }
+      return [...prevItems, { ...product, quantity: 1 }];
+    });
+  }, []);
 
-  // Remove From Cart
-  const removeFromCart = (id) => {
-    setCartItems((prev) => prev.filter((item) => item.id !== id));
-  };
+  // Remove item
+  const removeFromCart = useCallback((id) => {
+    setCartItems((prevItems) => prevItems.filter((item) => item._id !== id));
+  }, []);
 
-  // Clear Cart
-  const clearCart = () => {
-    setCartItems([]);
-  };
+  // Clear cart
+  const clearCart = useCallback(() => setCartItems([]), []);
 
-  // Decrease Quantity
-  const decreaseQuantity = (id) => {
+  // Increase quantity
+  const increaseQuantity = useCallback((id) => {
     setCartItems((prevItems) =>
       prevItems.map((item) =>
-        item.id === id && item.quantity > 1
-          ? { ...item, quantity: item.quantity - 1 }
+        item._id === id ? { ...item, quantity: item.quantity + 1 } : item
+      )
+    );
+  }, []);
+
+  // Decrease quantity
+  const decreaseQuantity = useCallback((id) => {
+    setCartItems((prevItems) =>
+      prevItems.map((item) =>
+        item._id === id
+          ? { ...item, quantity: Math.max(1, item.quantity - 1) }
           : item
       )
     );
-  };
-
-  // Increase Quantity
-  const increaseQuantity = (id) => {
-    setCartItems((prevItems) =>
-      prevItems.map((item) =>
-        item.id === id ? { ...item, quantity: item.quantity + 1 } : item
-      )
-    );
-  };
-
-  // Load CartItems From Local Storage
-  useEffect(() => {
-    const storedCart = localStorage.getItem("CartItems");
-    if (storedCart) {
-      setCartItems(JSON.parse(storedCart));
-    }
   }, []);
 
-  // Save CartItems in Local Storage, Because the cart items are not saved in the local storage, so when you refresh the page, the cart items will be lost.
-  useEffect(() => {
-    localStorage.setItem("CartItems", JSON.stringify(cartItems));
-  }, [cartItems]);
-
-  return (
-    <CartContext.Provider
-      value={{
-        cartItems,
-        addToCart,
-        removeFromCart,
-        clearCart,
-        decreaseQuantity,
-        increaseQuantity,
-      }}
-    >
-      {children}
-    </CartContext.Provider>
+  // Calculate total price
+  const cartTotal = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [cartItems]
   );
+
+  // Memoize context value
+  const value = useMemo(
+    () => ({
+      cartItems,
+      addToCart,
+      removeFromCart,
+      clearCart,
+      increaseQuantity,
+      decreaseQuantity,
+      cartTotal,
+    }),
+    [
+      cartItems,
+      addToCart,
+      removeFromCart,
+      clearCart,
+      increaseQuantity,
+      decreaseQuantity,
+      cartTotal,
+    ]
+  );
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };
 
-export default CartContext;
+// Custom hook for easy use
+export const useCart = () => {
+  const context = useContext(CartContext);
+  if (!context) throw new Error("useCart must be used within CartProvider");
+  return context;
+};

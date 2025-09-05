@@ -1,6 +1,6 @@
+"use client";
+
 import React from "react";
-import Link from "next/link";
-import { IoIosArrowForward } from "react-icons/io";
 import ProductSlider from "../ProductSlider/ProductSlider";
 import { motion } from "framer-motion";
 const RelatedProductsSection = ({ related_type }) => {

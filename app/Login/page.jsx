@@ -31,7 +31,7 @@ const Page = () => {
 
     try {
       const response = await axios.post(
-        "swift-cart-premastered-backend-production.up.railway.app/api/login",
+        "https://swift-cart-premastered-backend-production.up.railway.app/api/login",
         formData
       );
       console.log(response.data);
@@ -39,7 +39,7 @@ const Page = () => {
       if (response.data.message === "Found User") {
         window.location.href = "/";
       } else if (response.data.message === "Found Admin") {
-        window.location.href = "/Admin/AllProducts";
+        window.location.href = "/Admin";
       } else {
         toast.error("Can Not Find User");
       }

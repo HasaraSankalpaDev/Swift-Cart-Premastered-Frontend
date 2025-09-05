@@ -2,7 +2,8 @@
 
 import React, { useEffect } from "react";
 import { useContext, useState } from "react";
-import { AppContext } from "@/app/Context/AppContext";
+import { AppContext } from "@/app/context/AppContext";
+
 import { IoClose } from "react-icons/io5";
 import EditProductForm from "@/Components/EditProductForm/EditProductForm";
 import axios from "axios";
@@ -26,7 +27,7 @@ const page = () => {
   const handleDelete = async (id) => {
     try {
       const response = await axios.delete(
-        `swift-cart-premastered-backend-production.up.railway.app/api/delete-product/${id}`
+        `https://swift-cart-premastered-backend-production.up.railway.app/api/delete-product/${id}`
       );
       if ((response.data.message = "Product deleted successfully!")) {
         toast.success("Product deleted successfully!");

@@ -50,7 +50,7 @@ const Page = () => {
     } else {
       try {
         const response = await axios.post(
-          "swift-cart-premastered-backend-production.up.railway.app/api/register",
+          "https://swift-cart-premastered-backend-production.up.railway.app/api/register",
           formData
         );
         console.log(response.data);

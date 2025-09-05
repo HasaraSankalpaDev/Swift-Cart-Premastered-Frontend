@@ -63,7 +63,7 @@ const ProductPageSlider = ({ product }) => {
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.6, easeOut: "easeInOut" }}
               viewport={{ once: false }}
-              src={`http://localhost:8000/uploads/${img}`}
+              src={`https://swift-cart-premastered-backend-production.up.railway.app/uploads/${img}`}
               alt={`Product ${index + 1}`}
               className="object-contain h-full w-full p-4 transition-transform duration-200"
               style={zoomStyle}

@@ -1,23 +1,21 @@
 "use client";
 
-import React from "react";
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { MdClose } from "react-icons/md";
 import { FiSearch } from "react-icons/fi";
-import { AppContext } from "@/app/Context/AppContext";
+import { AppContext } from "@/app/context/AppContext";
 import ProductCard from "@/Components/ProductCard/ProductCard";
 
-const page = () => {
-  const { productsList } = useContext(AppContext);
-  const { searchBarVisible, setSearchData, searchData } =
+const AllProductsPage = () => {
+  const { productsList, searchBarVisible, setSearchData, searchData } =
     useContext(AppContext);
 
-  // Filter products based on search input
   const filteredProducts = productsList.filter((product) =>
     searchData
       ? product.productName.toLowerCase().includes(searchData.toLowerCase())
       : true
   );
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mt-8">
       {/* Search Bar */}
@@ -42,8 +40,8 @@ const page = () => {
 
       {/* Product Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {filteredProducts.map((product, index) => (
-          <ProductCard key={index} {...product} className="w-full" />
+        {filteredProducts.map((product) => (
+          <ProductCard key={product._id} {...product} />
         ))}
 
         {filteredProducts.length === 0 && (
@@ -56,4 +54,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default AllProductsPage;
