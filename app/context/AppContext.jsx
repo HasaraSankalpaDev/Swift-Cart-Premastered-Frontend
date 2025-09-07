@@ -12,18 +12,6 @@ const AppContextProvider = ({ children }) => {
   const [searchBarVisible, setSearchBarVisible] = useState(false);
   const [searchData, setSearchData] = useState();
 
-  useEffect(() => {
-    console.log("Search Bar Visible:", searchBarVisible);
-  }, [searchBarVisible]);
-  // Load cart & user from localStorage
-  useEffect(() => {
-    const savedCart = localStorage.getItem("cart");
-    if (savedCart) setCart(JSON.parse(savedCart));
-
-    const savedUser = localStorage.getItem("user");
-    if (savedUser) setUser(JSON.parse(savedUser));
-  }, []);
-
   const fetchProducts = async () => {
     try {
       const response = await axios.get(
@@ -34,22 +22,6 @@ const AppContextProvider = ({ children }) => {
       console.error("Failed to fetch products:", err);
     }
   };
-  useEffect(() => {
-    fetchProducts();
-  }, []);
-
-  // Save cart & user to localStorage
-  useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart));
-  }, [cart]);
-
-  useEffect(() => {
-    if (user) {
-      localStorage.setItem("user", JSON.stringify(user));
-    } else {
-      localStorage.removeItem("user");
-    }
-  }, [user]);
 
   const addToCart = (product) => {
     setCart((prevCart) => {
@@ -69,14 +41,11 @@ const AppContextProvider = ({ children }) => {
     setCart((prev) => prev.filter((item) => item._id !== id));
   const clearCart = () => setCart([]);
 
-  // Login user by uId (fetch user details)
   const loginUser = async (uId) => {
     try {
       const response = await axios.get(
         `https://swift-cart-premastered-backend-production.up.railway.app/api/get-user/${uId}`
       );
-
-      // Make sure we actually store a full user object
       setUser(response.data);
       localStorage.setItem("user", JSON.stringify(response.data));
     } catch (err) {
@@ -84,7 +53,38 @@ const AppContextProvider = ({ children }) => {
     }
   };
 
-  const logoutUser = () => setUser(null);
+  const logoutUser = () => {
+    setUser(null);
+    setCart(null);
+  };
+
+  useEffect(() => {
+    console.log("Search Bar Visible:", searchBarVisible);
+  }, [searchBarVisible]);
+
+  useEffect(() => {
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) setCart(JSON.parse(savedCart));
+
+    const savedUser = localStorage.getItem("user");
+    if (savedUser) setUser(JSON.parse(savedUser));
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
+
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem("user", JSON.stringify(user));
+    } else {
+      localStorage.removeItem("user");
+    }
+  }, [user]);
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
 
   return (
     <AppContext.Provider

@@ -1,15 +1,17 @@
 "use client";
 
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { MdClose } from "react-icons/md";
 import { FiSearch } from "react-icons/fi";
 import { AppContext } from "@/app/Context/AppContext";
 import ProductCard from "@/Components/ProductCard/ProductCard";
+import { useRouter } from "next/navigation";
+import { vh } from "framer-motion";
 
 const AllProductsPage = () => {
-  const { productsList, searchBarVisible, setSearchData, searchData } =
+  const { productsList, searchBarVisible, setSearchData, searchData, user } =
     useContext(AppContext);
-
+  const router = useRouter();
   const filteredProducts = productsList.filter((product) =>
     searchData
       ? product.productName.toLowerCase().includes(searchData.toLowerCase())

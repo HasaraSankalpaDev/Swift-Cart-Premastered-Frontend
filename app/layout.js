@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 
 import AppContextProvider from "./Context/AppContext"; // fixed naming
+import ProtectedRoute from "@/Components/ProtectedRoute/ProtectedRoute";
 
 const poppins = Poppins({
   subsets: ["latin"],

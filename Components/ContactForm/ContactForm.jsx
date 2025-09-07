@@ -1,54 +1,91 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
+import axios from "axios";
+import { toast } from "react-toastify";
 
 const ContactForm = () => {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.message) {
+      toast.error("All fields are required");
+      return;
+    }
+    try {
+      const res = await axios.post(
+        "https://swift-cart-premastered-backend-production.up.railway.app/api/messages/send-message",
+        form
+      );
+      toast.success("Message Sended Successfully");
+      setForm({ name: "", email: "", message: "" });
+    } catch (err) {
+      toast.error(err.response?.data?.error || "Failed to send message");
+    }
+  };
+
   return (
-    <div className="mt-8">
+    <div className="mt-8 w-full mx-auto p-4 bg-white shadow rounded">
       <h2 className="text-3xl font-medium">
         Contact <span className="text-orange-500">Us</span>
       </h2>
-      <form className="mt-8">
-        <div className="mb-1">
-          <label htmlFor="username" className="text-md font-medium">
-            User Name
+      <form className="mt-6" onSubmit={handleSubmit}>
+        <div className="mb-4">
+          <label htmlFor="name" className="text-md font-medium">
+            Name
           </label>
           <input
             type="text"
-            name="username"
-            id="username"
-            className="py-2  px-3 outline-2 outline-gray-300 focus:outline-gray-400 p-2 rounded-xs w-full mb-4 mt-2"
+            name="name"
+            value={form.name}
+            onChange={handleChange}
+            id="name"
+            className="w-full p-2 border rounded outline-none focus:ring-1 focus:ring-orange-400 mt-2"
             placeholder="Enter Your Name"
           />
         </div>
-        <div className="mb-1">
+
+        <div className="mb-4">
           <label htmlFor="email" className="text-md font-medium">
             Email Address
           </label>
           <input
-            type="text"
+            type="email"
             name="email"
+            value={form.email}
+            onChange={handleChange}
             id="email"
-            className="py-2  px-3 outline-2 outline-gray-300 p-2 rounded-xs w-full mb-4 mt-2focus:outline-gray-40 mt-2"
+            className="w-full p-2 border rounded outline-none focus:ring-1 focus:ring-orange-400 mt-2"
             placeholder="Enter Your Email Address"
           />
         </div>
-        <div className="mb-1">
+
+        <div className="mb-4">
           <label htmlFor="message" className="text-md font-medium">
             Message
           </label>
           <textarea
-            type="text"
-            rows={5}
             name="message"
+            value={form.message}
+            onChange={handleChange}
             id="message"
-            className="py-2  px-3 outline-2 outline-gray-300 p-2 rounded-xs w-full mb-4 mt-2focus:outline-gray-40 mt-2"
+            rows={5}
+            className="w-full p-2 border rounded outline-none focus:ring-1 focus:ring-orange-400 mt-2"
             placeholder="Enter Your Message"
           />
         </div>
-        <div className="mb-1">
-          <button className="w-full mt-2 bg-orange-500 py-2 rounded-xs text-white hover:bg-orange-600 transition-all duration-400  cursor-pointer">
-            Submit
-          </button>
-        </div>
+
+        <button
+          type="submit"
+          className="w-full cursor-pointer bg-orange-500 py-2 rounded text-white hover:bg-orange-600 transition duration-300"
+        >
+          Submit
+        </button>
       </form>
     </div>
   );

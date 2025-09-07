@@ -5,7 +5,7 @@ const AdminPage = () => {
   useEffect(() => {
     window.location.href = "/Admin/AllProducts";
   }, []);
-  return <div>Page</div>;
+  return <div></div>;
 };
 
 export default AdminPage;

@@ -43,25 +43,23 @@ const Nav = () => {
 
             {/* Right Icons */}
             <div className="flex items-center space-x-4">
-              <Link href="/Shop">
-                <FiSearch
-                  onClick={() => {
-                    setSearchBarVisible((prev) => !prev);
-                  }}
-                  className="text-gray-700 text-2xl cursor-pointer hover:text-[#FF5F15] transition-all duration-300"
-                />
-              </Link>
-              <Link href="/Cart">
+              <FiSearch
+                onClick={() => {
+                  setSearchBarVisible((prev) => !prev);
+                }}
+                className="text-gray-700 text-2xl cursor-pointer hover:text-[#FF5F15] transition-all duration-300"
+              />
+              <a href="/Cart">
                 <TbShoppingBag className="text-gray-700 text-2xl cursor-pointer hover:text-[#FF5F15] transition-all duration-300" />
-              </Link>
+              </a>
               <button
                 className="md:hidden text-gray-800 text-2xl cursor-pointer hover:text-[#FF5F15] transition-all duration-300"
                 onClick={() => setMenuOpen(!menuOpen)}
               >
                 {menuOpen ? <MdClose /> : <FiMenu />}
               </button>
-              <Link
-                href={user ? "/profile" : "/login"}
+              <a
+                href={user ? " /Profile" : "/Login"}
                 className="hidden md:flex py-1 px-3 outline-1 outline-gray-600 rounded-full cursor-pointer"
               >
                 {user ? (
@@ -72,7 +70,7 @@ const Nav = () => {
                 ) : (
                   <span>Account</span>
                 )}
-              </Link>
+              </a>
             </div>
           </div>
         </div>

@@ -217,7 +217,7 @@ const Page = () => {
             <div>
               <button
                 type="submit"
-                className="w-full bg-orange-500 text-white py-2 cursor-pointer rounded-md hover:bg-orange-600 transition duration-300"
+                className="w-full bg-amber-600 text-white py-2 cursor-pointer rounded-md hover:bg-amber-700 transition-all duration-300"
               >
                 Register Now
               </button>

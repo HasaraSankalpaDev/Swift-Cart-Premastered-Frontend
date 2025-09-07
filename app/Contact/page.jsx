@@ -9,7 +9,7 @@ const page = () => {
     <div>
       <Nav />
       <div className="max-w-7xl mx-auto px-8 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 w-full">
           <ContactForm />
           <ContactMap />
         </div>

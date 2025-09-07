@@ -36,12 +36,11 @@ const Page = () => {
       );
 
       if (response.data.message === "Found User") {
-        await loginUser(response.data.uId); // fetch user details
-        toast.success("Login successful!");
-        // window.location.href = "/";
+        await loginUser(response.data.uId);
+        window.location.href = "/Profile";
       } else if (response.data.message === "Found Admin") {
-        await loginUser(response.data.uId); // still fetch details
-        window.location.href = "/Admin";
+        await loginUser(response.data.uId);
+        window.location.href = "/Profile";
       } else {
         toast.error("User not found");
       }
@@ -55,7 +54,7 @@ const Page = () => {
     <div>
       <Nav />
       <ToastContainer theme="dark" position="top-right" />
-      <div className="flex items-center justify-center bg-gray-50 px-4">
+      <div className="flex items-center justify-center  px-4">
         <div className="max-w-2xl w-full bg-white rounded-lg shadow-md mt-24 p-8">
           <h2 className="text-3xl font-semibold text-center mb-6">
             Login <span className="text-orange-500">Now</span>
@@ -104,7 +103,7 @@ const Page = () => {
 
             <button
               type="submit"
-              className="w-full bg-orange-500 text-white py-2 rounded-md hover:bg-orange-600 transition duration-300"
+              className="w-full bg-amber-600 cursor-pointer   text-white py-2 rounded-md hover:bg-orange-600 transition duration-300"
             >
               Login Now
             </button>
@@ -112,9 +111,9 @@ const Page = () => {
 
           <p className="text-sm text-center text-gray-600 mt-4">
             Don't have an account?{" "}
-            <Link href="/register" className="text-orange-500 hover:underline">
+            <a href="/Register" className="text-amber-600 hover:underline">
               Register
-            </Link>
+            </a>
           </p>
         </div>
       </div>
