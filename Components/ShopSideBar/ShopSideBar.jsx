@@ -1,23 +1,22 @@
 "use client";
 
 import React, { useContext, useEffect, useState } from "react";
-import products from "@/Assets/Products.assets";
 import ShopContent from "../ShopContent/ShopContent";
 import MobileMenu from "./MobileMenu";
 import SideBar from "./SideBar";
 import { AppContext } from "@/app/Context/AppContext";
-const ShopSideBar = ({}) => {
-  const { productsList } = useContext(AppContext);
+
+const ShopSideBar = () => {
+  const { productsList, searchData, searchBarVisible } = useContext(AppContext);
   const [isOpen, setIsOpen] = useState(false);
   const [openFilter, setOpenFilter] = useState(null);
-  const { searchData, searchBarVisible } = useContext(AppContext);
 
   const [selectedFilters, setSelectedFilters] = useState({
     Availability: [],
     Brands: [],
     Type: [],
   });
-  const [filteredProducts, setFilteredProducts] = useState(productsList);
+  const [filteredProducts, setFilteredProducts] = useState(productsList || []);
 
   // Handle filter selection
   const handleFilterChange = (filterName, option) => {
@@ -37,6 +36,9 @@ const ShopSideBar = ({}) => {
   // Filter products based on selected filters
   useEffect(() => {
     const filtered = productsList.filter((product) => {
+      // Safety check for undefined fields
+      if (!product) return false;
+
       // Availability filter
       if (
         selectedFilters.Availability.length > 0 &&
@@ -57,7 +59,7 @@ const ShopSideBar = ({}) => {
       if (
         selectedFilters.Brands.length > 0 &&
         !selectedFilters.Brands.some((brand) =>
-          product.brand.trim().toLowerCase().includes(brand.toLowerCase())
+          product.brand?.trim().toLowerCase().includes(brand.toLowerCase())
         )
       ) {
         return false;
@@ -65,13 +67,16 @@ const ShopSideBar = ({}) => {
 
       // Search Filter
       if (searchData && searchBarVisible) {
-        return product.name.toLowerCase().includes(searchData.toLowerCase());
+        return product.productName
+          ?.toLowerCase()
+          .includes(searchData.toLowerCase());
       }
+
       return true;
     });
 
     setFilteredProducts(filtered);
-  }, [selectedFilters, searchData, searchBarVisible]);
+  }, [productsList, selectedFilters, searchData, searchBarVisible]);
 
   // Clear all filters
   const clearAllFilters = () => {
@@ -106,6 +111,7 @@ const ShopSideBar = ({}) => {
         setSelectedFilters={setSelectedFilters}
         clearAllFilters={clearAllFilters}
       />
+
       {/* Main Content Page */}
       <ShopContent products={filteredProducts} />
     </>

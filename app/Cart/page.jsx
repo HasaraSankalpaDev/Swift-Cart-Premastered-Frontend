@@ -1,115 +1,83 @@
 "use client";
-
-import React from "react";
-import { useCart } from "@/app/context/CartContext"; // Using custom hook
+import React, { useContext } from "react";
+import { AppContext } from "@/app/Context/AppContext";
 import Nav from "@/Components/Nav/Nav";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-
+import Footer from "@/Components/Footer/Footer";
+import { IoMdClose } from "react-icons/io";
 const CartPage = () => {
-  const {
-    cartItems,
-    removeFromCart,
-    clearCart,
-    decreaseQuantity,
-    increaseQuantity,
-  } = useCart();
+  const { cart, removeFromCart, clearCart } = useContext(AppContext);
 
-  // Calculate total price
-  const totalPrice = cartItems.reduce((acc, item) => {
-    const price = item.discountedPrice ?? item.originalPrice ?? 0;
+  // Calculate total
+  const totalPrice = cart.reduce((acc, item) => {
+    const price = item.discountedPrice || item.originalPrice;
     return acc + price * item.quantity;
   }, 0);
+
+  console.log("Cart Items:", cart);
+
+  if (cart.length === 0) {
+    return (
+      <div>
+        <Nav />
+        <div className="text-center mt-20 text-lg">Your cart is empty.</div>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div>
       <Nav />
-      <ToastContainer theme="dark" />
+      <div className="max-w-4xl mx-auto p-8">
+        <h1 className="text-3xl font-bold mb-6 ">Your Cart</h1>
+        {cart.map((item) => (
+          <div
+            key={item._id}
+            className="flex justify-between items-center mb-4 px-4 border rounded-lg"
+          >
+            <img
+              src={`https://swift-cart-premastered-backend-production.up.railway.app/uploads/${item.image_1}`}
+              alt={item.image_1}
+              className="w-24 h-24 object-cover"
+            />
+            <div>
+              <h2 className="text-lg font-semibold">
+                {item.productName.length > 30
+                  ? item.productName.slice(0, 30) + "..."
+                  : item.productName}
+              </h2>
 
-      <div className="max-w-7xl mx-auto px-8 sm:px-8 lg:px-12 mt-6">
-        <h3 className="text-3xl font-medium mb-6">Your Cart</h3>
-
-        {cartItems.length > 0 ? (
-          <>
-            <div className="space-y-4">
-              {cartItems.map((item, index) => (
-                <div
-                  key={item._id}
-                  className="bg-gray-100 border border-gray-300 rounded-md p-4 flex items-center justify-between gap-4"
-                >
-                  <span className="font-bold">#{index + 1}</span>
-
-                  <div className="flex items-center gap-4 w-1/3">
-                    <img
-                      src={
-                        item.image_1
-                          ? `https://swift-cart-premastered-backend-production.up.railway.app/uploads/${item.image_1}`
-                          : "/placeholder.png"
-                      }
-                      alt={item.productName}
-                      className="w-20 h-20 object-cover rounded-md"
-                    />
-                    <span className="font-semibold">{item.productName}</span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => decreaseQuantity(item._id)}
-                      className="px-3 rounded text-gray-600 font-bold text-lg cursor-pointer"
-                    >
-                      −
-                    </button>
-                    <span>{item.quantity}</span>
-                    <button
-                      onClick={() => increaseQuantity(item._id)}
-                      className="px-3 rounded text-gray-600 font-bold text-lg cursor-pointer"
-                    >
-                      +
-                    </button>
-                  </div>
-
-                  <span className="font-semibold">
-                    Rs{" "}
-                    {new Intl.NumberFormat("en-US").format(
-                      (item.discountedPrice ?? item.originalPrice ?? 0) *
-                        item.quantity
-                    )}
-                  </span>
-
-                  <button
-                    onClick={() => {
-                      removeFromCart(item._id);
-                      toast.success("Item removed from cart");
-                    }}
-                    className="bg-red-600 text-white px-3 py-1 rounded cursor-pointer"
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))}
+              <p>
+                Price: Rs.
+                {item.discountedPrice.toLocaleString("en-LK") ||
+                  item.originalPrice.toLocaleString("en-LK")}
+                .00 x {item.quantity}
+              </p>
             </div>
+            <button onClick={() => removeFromCart(item._id)}>
+              <IoMdClose className="text-2xl cursor-pointer" />
+            </button>
+          </div>
+        ))}
 
-            {/* Total Price & Clear Cart */}
-            <div className="mt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-              <span className="text-xl font-bold">
-                Total: Rs {new Intl.NumberFormat("en-US").format(totalPrice)}
-              </span>
-
-              <button
-                onClick={() => {
-                  clearCart();
-                  toast.success("Cart cleared");
-                }}
-                className="bg-black text-white px-4 py-2 rounded"
-              >
-                Clear Cart
-              </button>
-            </div>
-          </>
-        ) : (
-          <p className="mt-8 text-gray-600">No items in your cart.</p>
-        )}
+        <div className="flex justify-between items-center mt-6 p-4 border-t border-gray-300">
+          <span className="text-xl font-bold">
+            Total: Rs.{totalPrice.toLocaleString("en-LK")}.00
+          </span>
+          <div className="flex gap-4">
+            <button
+              onClick={clearCart}
+              className="bg-orange-600 cursor-pointer text-white px-4 py-2 rounded hover:bg-orange-700 transition"
+            >
+              Clear Cart
+            </button>
+            <button className="bg-black cursor-pointer text-white px-4 py-2 rounded  transition">
+              Checkout
+            </button>
+          </div>
+        </div>
       </div>
+      <Footer />
     </div>
   );
 };

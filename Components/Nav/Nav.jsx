@@ -6,13 +6,10 @@ import { MdClose } from "react-icons/md";
 import { TbShoppingBag } from "react-icons/tb";
 import { useState, useContext } from "react";
 import { AppContext } from "@/app/Context/AppContext";
-
 const Nav = () => {
+  const { user, setSearchBarVisible } = useContext(AppContext);
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const context = useContext(AppContext);
-  const { setSearchBarVisible } = context || { setSearchBarVisible: () => {} };
 
   return (
     <>
@@ -47,17 +44,14 @@ const Nav = () => {
             {/* Right Icons */}
             <div className="flex items-center space-x-4">
               <Link href="/Shop">
-                {" "}
                 <FiSearch
                   onClick={() => {
-                    setSearchBarVisible((prev) =>
-                      prev === true ? false : true
-                    );
+                    setSearchBarVisible((prev) => !prev);
                   }}
                   className="text-gray-700 text-2xl cursor-pointer hover:text-[#FF5F15] transition-all duration-300"
                 />
               </Link>
-              <Link href="/cart">
+              <Link href="/Cart">
                 <TbShoppingBag className="text-gray-700 text-2xl cursor-pointer hover:text-[#FF5F15] transition-all duration-300" />
               </Link>
               <button
@@ -66,17 +60,23 @@ const Nav = () => {
               >
                 {menuOpen ? <MdClose /> : <FiMenu />}
               </button>
-              <a
-                href={"/Login"}
+              <Link
+                href={user ? "/profile" : "/login"}
                 className="hidden md:flex py-1 px-3 outline-1 outline-gray-600 rounded-full cursor-pointer"
               >
-                Account
-              </a>
+                {user ? (
+                  <span className="flex items-center gap-2">
+                    <FiUser className="text-gray-700 text-2xl hover:text-[#FF5F15] transition-all duration-300" />
+                    {user.uName || user.uEmail}
+                  </span>
+                ) : (
+                  <span>Account</span>
+                )}
+              </Link>
             </div>
           </div>
         </div>
       </nav>
-
       <div className="pt-24"></div>
     </>
   );

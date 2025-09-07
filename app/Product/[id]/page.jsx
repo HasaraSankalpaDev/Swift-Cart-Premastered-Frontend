@@ -1,56 +1,43 @@
 "use client";
-
 import { useParams } from "next/navigation";
-import { useEffect, useState, useContext } from "react";
+import React, { useEffect, useState, useContext } from "react";
 import Nav from "@/Components/Nav/Nav";
 import Footer from "@/Components/Footer/Footer";
 import ProductPageSlider from "@/Components/ProductPageSlider/ProductPageSlider";
 import RelatedProductsSection from "@/Components/RelatedProductsSerction/RelatedProductsSection";
+import { AppContext } from "@/app/Context/AppContext";
+import { FaShoppingCart } from "react-icons/fa";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { FaShoppingCart } from "react-icons/fa";
-
-import { AppContext } from "@/app/context/AppContext";
-import { CartContext } from "@/app/context/CartContext";
 
 const Page = () => {
   const { id } = useParams();
-  const { productsList, searchBarVisible, setSearchData, searchData } =
-    useContext(AppContext);
-
-  // must have AppContextProvider wrapping this page
-  const { addToCart } = useContext(CartContext); // must have CartProvider wrapping this page
-
+  const { productsList, addToCart, cart } = useContext(AppContext);
   const [product, setProduct] = useState(null);
-
-  const addItemToCart = (product) => {
-    addToCart(product);
-    toast.success("Item added to cart");
-  };
-
+  console.log("Cart Context:", cart);
   useEffect(() => {
-    if (!productsList) return;
-
     const productData = productsList.find((p) => String(p._id) === String(id));
     if (productData) setProduct(productData);
   }, [id, productsList]);
 
-  if (!product) return null;
+  if (!product) return <p className="text-center mt-10">Loading...</p>;
+
+  const handleAddToCart = () => {
+    addToCart(product);
+    toast.success("Added to cart!");
+  };
 
   return (
     <div>
       <Nav />
       <ToastContainer theme="dark" />
-
       <div className="max-w-7xl mx-auto px-8 sm:px-8 lg:px-12 mt-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
           <ProductPageSlider product={product} />
-
           <div className="bg-transparent p-6 rounded-lg shadow-md">
             <h2 className="text-2xl font-semibold mb-4">
               {product.productName}
             </h2>
-
             <h3 className="text-xl text-orange-500 mt-5 mb-3 font-bold">
               {product.discountedPrice ? (
                 <>
@@ -67,7 +54,6 @@ const Page = () => {
                 </span>
               )}
             </h3>
-
             <div className="flex gap-6 w-full">
               <span className="text-lg">
                 Brand: <span className="text-orange-500">{product.brand}</span>
@@ -78,15 +64,10 @@ const Page = () => {
               </span>
             </div>
             <p className="text-gray-700 mt-4">
-              {product.details
-                ? product.details.length > 150 // limit to 150 characters
-                  ? product.details.slice(0, 150) + "..." // add ellipsis
-                  : product.details
-                : "No description available for this product."}
+              {product.details || "No description available for this product."}
             </p>
-
             <button
-              onClick={() => addItemToCart(product)}
+              onClick={handleAddToCart}
               className="bg-[#FF5F15] hover:bg-[#e65613] cursor-pointer text-white px-8 py-2 mt-4 rounded-sm gap-6 flex items-center justify-between transition-colors duration-300 mb-4"
             >
               Add To Cart
@@ -97,13 +78,7 @@ const Page = () => {
 
         <div className="mt-14 text-start">
           <h1 className="text-3xl mb-5 text-orange-600">Specifications</h1>
-          <ul className="list-disc list-inside text-gray-700 space-y-2">
-            {product.details
-              ? product.details
-                  .split(";")
-                  .map((spec, idx) => <li key={idx}>{spec.trim()}</li>)
-              : "No specifications available."}
-          </ul>
+          <p>{product.details}</p>
         </div>
       </div>
 

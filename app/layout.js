@@ -2,8 +2,7 @@
 import { Poppins } from "next/font/google";
 import "./globals.css";
 
-import { CartProvider } from "./context/CartContext";
-import AppContextProvider from "./context/AppContext"; // fixed naming
+import AppContextProvider from "./Context/AppContext"; // fixed naming
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -14,9 +13,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={poppins.className}>
-        <AppContextProvider>
-          <CartProvider>{children}</CartProvider>
-        </AppContextProvider>
+        <AppContextProvider>{children}</AppContextProvider>
       </body>
     </html>
   );

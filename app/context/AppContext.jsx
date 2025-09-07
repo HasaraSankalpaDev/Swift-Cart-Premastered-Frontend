@@ -6,41 +6,102 @@ import { createContext, useState, useEffect } from "react";
 export const AppContext = createContext(null);
 
 const AppContextProvider = ({ children }) => {
-  const [searchBarVisible, setSearchBarVisible] = useState(false);
-  const [searchData, setSearchData] = useState("");
   const [productsList, setProductsList] = useState([]);
+  const [cart, setCart] = useState([]);
+  const [user, setUser] = useState(null);
+  const [searchBarVisible, setSearchBarVisible] = useState(false);
+  const [searchData, setSearchData] = useState();
 
-  // Fetch products from API
+  useEffect(() => {
+    console.log("Search Bar Visible:", searchBarVisible);
+  }, [searchBarVisible]);
+  // Load cart & user from localStorage
+  useEffect(() => {
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) setCart(JSON.parse(savedCart));
+
+    const savedUser = localStorage.getItem("user");
+    if (savedUser) setUser(JSON.parse(savedUser));
+  }, []);
+
   const fetchProducts = async () => {
     try {
-      const { data } = await axios.get(
+      const response = await axios.get(
         "https://swift-cart-premastered-backend-production.up.railway.app/api/get-products"
       );
-      setProductsList(data);
-    } catch (error) {
-      console.error("Failed to fetch products:", error);
+      setProductsList(response.data);
+    } catch (err) {
+      console.error("Failed to fetch products:", err);
     }
   };
-
-  // Fetch products on mount
   useEffect(() => {
     fetchProducts();
   }, []);
 
-  // Debugging searchBarVisible state
+  // Save cart & user to localStorage
   useEffect(() => {
-    console.log("Search Bar Visible:", searchBarVisible);
-  }, [searchBarVisible]);
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
-  // Provide context values
+  useEffect(() => {
+    if (user) {
+      localStorage.setItem("user", JSON.stringify(user));
+    } else {
+      localStorage.removeItem("user");
+    }
+  }, [user]);
+
+  const addToCart = (product) => {
+    setCart((prevCart) => {
+      const existing = prevCart.find((item) => item._id === product._id);
+      if (existing) {
+        return prevCart.map((item) =>
+          item._id === product._id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+      return [...prevCart, { ...product, quantity: 1 }];
+    });
+  };
+
+  const removeFromCart = (id) =>
+    setCart((prev) => prev.filter((item) => item._id !== id));
+  const clearCart = () => setCart([]);
+
+  // Login user by uId (fetch user details)
+  const loginUser = async (uId) => {
+    try {
+      const response = await axios.get(
+        `https://swift-cart-premastered-backend-production.up.railway.app/api/get-user/${uId}`
+      );
+
+      // Make sure we actually store a full user object
+      setUser(response.data);
+      localStorage.setItem("user", JSON.stringify(response.data));
+    } catch (err) {
+      console.error("Failed to fetch user info:", err);
+    }
+  };
+
+  const logoutUser = () => setUser(null);
+
   return (
     <AppContext.Provider
       value={{
+        productsList,
+        setProductsList,
+        cart,
+        addToCart,
+        removeFromCart,
+        clearCart,
+        user,
+        loginUser,
+        logoutUser,
         searchBarVisible,
         setSearchBarVisible,
         searchData,
         setSearchData,
-        productsList,
       }}
     >
       {children}

@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import { useContext, useState } from "react";
-import { AppContext } from "@/app/context/AppContext";
+import { AppContext } from "@/app/Context/AppContext";
 
 import { IoClose } from "react-icons/io5";
 import EditProductForm from "@/Components/EditProductForm/EditProductForm";

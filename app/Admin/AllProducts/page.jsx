@@ -3,7 +3,7 @@
 import { useContext } from "react";
 import { MdClose } from "react-icons/md";
 import { FiSearch } from "react-icons/fi";
-import { AppContext } from "@/app/context/AppContext";
+import { AppContext } from "@/app/Context/AppContext";
 import ProductCard from "@/Components/ProductCard/ProductCard";
 
 const AllProductsPage = () => {

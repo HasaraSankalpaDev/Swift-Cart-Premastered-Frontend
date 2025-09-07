@@ -1,12 +1,7 @@
 "use client";
 
-import AppContextProvider from "@/app/context/AppContext";
-import { CartProvider } from "@/app/context/CartContext";
+import AppContextProvider from "@/app/Context/AppContext";
 
 export default function ProductLayout({ children }) {
-  return (
-    <AppContextProvider>
-      <CartProvider>{children}</CartProvider>
-    </AppContextProvider>
-  );
+  return <AppContextProvider>{children}</AppContextProvider>;
 }

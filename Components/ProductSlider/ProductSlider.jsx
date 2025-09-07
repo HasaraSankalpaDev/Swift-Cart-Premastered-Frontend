@@ -7,7 +7,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import ProductCard from "../ProductCard/ProductCard";
-import { AppContext } from "@/app/context/AppContext";
+import { AppContext } from "@/app/Context/AppContext";
 
 const ProductSlider = ({ tag_category, related_type }) => {
   const context = useContext(AppContext);

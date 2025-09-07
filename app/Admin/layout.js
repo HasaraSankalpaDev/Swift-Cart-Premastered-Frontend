@@ -4,7 +4,7 @@ import AdminNav from "@/Components/AdminNav/AdminNav";
 import Footer from "@/Components/Footer/Footer";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import AppContextProvider from "../context/AppContext"; // make sure path is correct
+import AppContextProvider from "../Context/AppContext"; // make sure path is correct
 
 export default function AdminLayout({ children }) {
   return (
