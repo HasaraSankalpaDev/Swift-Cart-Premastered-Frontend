@@ -53,6 +53,26 @@ const AppContextProvider = ({ children }) => {
     }
   };
 
+  const deleteHandler = async () => {
+    try {
+      const res = await axios.delete(
+        `https://swift-cart-premastered-backend-production.up.railway.app/api/user/${user._id}`
+      );
+      if (res.data.message === "User deleted successfully") {
+        alert("Your account was deleted successfully");
+        setUser(null);
+        router.replace("/");
+      } else {
+        alert(res.data.message || "Failed to delete account");
+      }
+    } catch (err) {
+      alert(
+        "Failed to delete account: " +
+          (err.response?.data?.message || err.message)
+      );
+    }
+  };
+
   const logoutUser = () => {
     setUser(null);
     setCart(null);
@@ -102,6 +122,7 @@ const AppContextProvider = ({ children }) => {
         setSearchBarVisible,
         searchData,
         setSearchData,
+        deleteHandler,
       }}
     >
       {children}

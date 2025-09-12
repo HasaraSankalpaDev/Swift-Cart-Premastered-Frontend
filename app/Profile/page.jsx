@@ -8,9 +8,10 @@ import { FaCartShopping } from "react-icons/fa6";
 import { MdSpaceDashboard } from "react-icons/md";
 import { FaTrashAlt } from "react-icons/fa";
 import { IoIosLogIn } from "react-icons/io";
+import axios from "axios";
 
 const Page = () => {
-  const { user, logoutUser } = useContext(AppContext);
+  const { user, logoutUser, deleteHandler } = useContext(AppContext);
   const router = useRouter();
   const [checking, setChecking] = useState(true);
 
@@ -33,6 +34,8 @@ const Page = () => {
       setChecking(false);
     }
   }, [user, router]);
+
+  console.log(user);
 
   if (checking) {
     return (
@@ -104,6 +107,7 @@ const Page = () => {
             </button>
 
             <button
+              onClick={deleteHandler}
               className="flex-1 cursor-pointer flex items-center justify-center gap-2 py-3 border border-gray-500 rounded-lg text-gray-700
                          hover:border-red-600 hover:bg-red-600 hover:text-white transition-all duration-200"
             >
